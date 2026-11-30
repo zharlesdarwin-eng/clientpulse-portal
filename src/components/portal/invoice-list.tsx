@@ -64,15 +64,15 @@ export function InvoiceList({
   return (
     <div className="space-y-3">
       {error && (
-        <div className="p-3 rounded-xl bg-red-950/60 border border-red-800/60 text-red-300 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-800/60 text-emerald-300 text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{success}</span>
         </div>
       )}
@@ -87,29 +87,29 @@ export function InvoiceList({
         return (
           <div
             key={inv.id}
-            className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="p-4 rounded-xl bg-slate-50/70 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs font-semibold text-white">
+                <span className="font-mono text-xs font-semibold text-slate-900 tabular-nums">
                   {inv.invoice_number}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium border ${badge.bg} ${badge.text} ${badge.border}`}
+                  className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[10px] font-medium border ${badge.bg} ${badge.text} ${badge.border}`}
                 >
                   <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
                   {INVOICE_STATUS_LABELS[inv.status]}
                 </span>
               </div>
-              <p className="text-xs text-slate-300">{inv.description}</p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-700">{inv.description}</p>
+              <p className="text-[11px] text-slate-500 tabular-nums">
                 Vervaldatum: {formatDate(inv.due_date)}
                 {inv.paid_at ? ` • Betaald op ${formatDate(inv.paid_at)}` : ''}
               </p>
             </div>
 
             <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-              <span className="text-sm font-bold text-white">
+              <span className="text-sm font-semibold text-slate-900 tabular-nums">
                 {formatCurrency(Number(inv.amount_eur))}
               </span>
 
@@ -118,7 +118,7 @@ export function InvoiceList({
                   type="button"
                   disabled={isPending}
                   onClick={() => handlePay(inv)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm cursor-pointer disabled:opacity-50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {isPayingThis ? (
                     <>

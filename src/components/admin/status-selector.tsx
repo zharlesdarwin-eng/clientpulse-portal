@@ -43,7 +43,7 @@ export function StatusSelector({ currentStatus, projectId }: StatusSelectorProps
           onChange={handleChange}
           disabled={isPending}
           aria-label="Projectstatus wijzigen"
-          className="px-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs font-medium text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer disabled:opacity-50"
+          className="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700 cursor-pointer disabled:opacity-50"
         >
           {Object.entries(PROJECT_STATUS_LABELS).map(([val, label]) => (
             <option key={val} value={val}>
@@ -51,15 +51,15 @@ export function StatusSelector({ currentStatus, projectId }: StatusSelectorProps
             </option>
           ))}
         </select>
-        {isPending && <Loader2 className="w-4 h-4 animate-spin text-blue-400" />}
+        {isPending && <Loader2 className="w-4 h-4 animate-spin text-blue-700" />}
         {saved && !isPending && (
-          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400">
+          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-medium">
             <Check className="w-3.5 h-3.5" />
             Opgeslagen
           </span>
         )}
       </div>
-      {error && <p className="text-[11px] text-red-400">{error}</p>}
+      {error && <p className="text-[11px] text-red-600">{error}</p>}
     </div>
   );
 }

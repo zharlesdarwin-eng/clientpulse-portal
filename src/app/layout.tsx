@@ -3,7 +3,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'ClientPulse Portal | Hirschfeld Digital',
-  description: 'B2B Klantenportaal & Project-Intake voor Hirschfeld Digital partners en opdrachtgevers',
+  description:
+    'B2B Klantenportaal & Project-Intake voor Hirschfeld Digital partners en opdrachtgevers',
 };
 
 export default function RootLayout({

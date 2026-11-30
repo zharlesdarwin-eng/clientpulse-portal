@@ -50,10 +50,10 @@ export function ClientSignOffCard({
 
   return (
     <div
-      className={`p-5 rounded-2xl border space-y-3 ${
+      className={`p-5 rounded-xl border space-y-3 ${
         status === 'review'
-          ? 'bg-purple-950/20 border-purple-700/50'
-          : 'bg-amber-950/20 border-amber-700/50'
+          ? 'bg-amber-50/60 border-amber-200'
+          : 'bg-indigo-50/60 border-indigo-200'
       }`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -61,16 +61,16 @@ export function ClientSignOffCard({
           <div className="flex items-center gap-2">
             <Sparkles
               className={`w-4 h-4 ${
-                status === 'review' ? 'text-purple-400' : 'text-amber-400'
+                status === 'review' ? 'text-amber-600' : 'text-indigo-600'
               }`}
             />
-            <h3 className="text-sm font-semibold text-white">
+            <h3 className="text-sm font-semibold text-slate-900">
               {status === 'review'
                 ? 'Oplevering klaar voor uw goedkeuring (Sign-off)'
                 : 'Intake ingediend — Scope & Start bevestigen'}
             </h3>
           </div>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-slate-600">
             {status === 'review'
               ? 'Controleer de milestones en opgeleverde bestanden. Keur goed voor livegang of vraag een gerichte revisie aan.'
               : 'Bevestig dat de ingediende scope en het budget definitief zijn om het project in voorbereiding te zetten.'}
@@ -85,7 +85,7 @@ export function ClientSignOffCard({
               onClick={() => handleDecision('approve_intake')}
             >
               <CheckCircle2 className="w-4 h-4 mr-1.5" />
-              <span>Akkoord geven op Scope</span>
+              <span>Akkoord geven</span>
             </Button>
           ) : (
             <>
@@ -93,7 +93,7 @@ export function ClientSignOffCard({
                 size="sm"
                 isLoading={isPending}
                 onClick={() => handleDecision('approve_review')}
-                className="bg-emerald-600 hover:bg-emerald-500 shadow-emerald-600/25"
+                className="bg-emerald-600 hover:bg-emerald-700 border-emerald-600"
               >
                 <CheckCircle2 className="w-4 h-4 mr-1.5" />
                 <span>Goedkeuren voor Livegang</span>
@@ -113,17 +113,17 @@ export function ClientSignOffCard({
       </div>
 
       {error && (
-        <div className="p-3 rounded-xl bg-red-950/60 border border-red-800/60 text-red-300 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {showRevisionForm && status === 'review' && (
-        <div className="pt-3 border-t border-purple-800/40 space-y-2.5">
+        <div className="pt-3 border-t border-amber-200 space-y-2.5">
           <label
             htmlFor="revision-note"
-            className="block text-xs font-medium text-slate-200"
+            className="block text-xs font-medium text-slate-700"
           >
             Welke aanpassingen zijn er nog nodig? *
           </label>
@@ -133,12 +133,11 @@ export function ClientSignOffCard({
             value={revisionNote}
             onChange={(e) => setRevisionNote(e.target.value)}
             placeholder="Beschrijf duidelijk welke onderdelen aangepast moeten worden..."
-            className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
           />
           <div className="flex items-center gap-2">
             <Button
               size="sm"
-              variant="secondary"
               isLoading={isPending}
               onClick={() => handleDecision('request_revision')}
             >

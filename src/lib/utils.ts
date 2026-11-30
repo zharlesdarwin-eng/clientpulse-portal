@@ -73,34 +73,34 @@ export const PROJECT_STATUS_BADGES: Record<
   { bg: string; text: string; border: string; dot: string }
 > = {
   intake: {
-    bg: 'bg-amber-50',
-    text: 'text-amber-800',
-    border: 'border-amber-200',
-    dot: 'bg-amber-500',
+    bg: 'bg-indigo-50',
+    text: 'text-indigo-700',
+    border: 'border-indigo-200',
+    dot: 'bg-indigo-600',
   },
   in_voorbereiding: {
     bg: 'bg-blue-50',
-    text: 'text-blue-800',
+    text: 'text-blue-700',
     border: 'border-blue-200',
-    dot: 'bg-blue-500',
+    dot: 'bg-blue-600',
   },
   in_uitvoering: {
-    bg: 'bg-indigo-50',
-    text: 'text-indigo-800',
-    border: 'border-indigo-200',
-    dot: 'bg-indigo-500',
+    bg: 'bg-cyan-50',
+    text: 'text-cyan-800',
+    border: 'border-cyan-200',
+    dot: 'bg-cyan-600',
   },
   review: {
-    bg: 'bg-purple-50',
-    text: 'text-purple-800',
-    border: 'border-purple-200',
-    dot: 'bg-purple-500',
+    bg: 'bg-amber-50',
+    text: 'text-amber-800',
+    border: 'border-amber-200',
+    dot: 'bg-amber-600',
   },
   opgeleverd: {
     bg: 'bg-emerald-50',
     text: 'text-emerald-800',
     border: 'border-emerald-200',
-    dot: 'bg-emerald-500',
+    dot: 'bg-emerald-600',
   },
 };
 
@@ -121,27 +121,27 @@ export const INVOICE_STATUS_BADGES: Record<
   { bg: string; text: string; border: string; dot: string }
 > = {
   concept: {
-    bg: 'bg-slate-800',
-    text: 'text-slate-300',
-    border: 'border-slate-700',
-    dot: 'bg-slate-400',
+    bg: 'bg-slate-100',
+    text: 'text-slate-700',
+    border: 'border-slate-200',
+    dot: 'bg-slate-500',
   },
   verzonden: {
-    bg: 'bg-amber-950/70',
-    text: 'text-amber-300',
-    border: 'border-amber-800/80',
-    dot: 'bg-amber-400',
+    bg: 'bg-amber-50',
+    text: 'text-amber-800',
+    border: 'border-amber-200',
+    dot: 'bg-amber-600',
   },
   betaald: {
-    bg: 'bg-emerald-950/70',
-    text: 'text-emerald-300',
-    border: 'border-emerald-800/80',
-    dot: 'bg-emerald-400',
+    bg: 'bg-emerald-50',
+    text: 'text-emerald-800',
+    border: 'border-emerald-200',
+    dot: 'bg-emerald-600',
   },
   verlopen: {
-    bg: 'bg-red-950/70',
-    text: 'text-red-300',
-    border: 'border-red-800/80',
-    dot: 'bg-red-400',
+    bg: 'bg-red-50',
+    text: 'text-red-700',
+    border: 'border-red-200',
+    dot: 'bg-red-600',
   },
 };

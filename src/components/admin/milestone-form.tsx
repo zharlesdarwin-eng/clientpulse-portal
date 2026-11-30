@@ -40,11 +40,11 @@ export function MilestoneForm({ projectId, nextSortOrder }: MilestoneFormProps) 
     <form
       ref={formRef}
       action={formAction}
-      className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3"
+      className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3"
     >
       {state.error && (
-        <div className="p-2.5 rounded-lg bg-red-950/60 border border-red-800/60 text-red-300 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
           <span>{state.error}</span>
         </div>
       )}
@@ -53,7 +53,7 @@ export function MilestoneForm({ projectId, nextSortOrder }: MilestoneFormProps) 
         <div className="sm:col-span-2">
           <label
             htmlFor="milestone-title"
-            className="block text-xs font-medium text-slate-300 mb-1"
+            className="block text-xs font-medium text-slate-700 mb-1"
           >
             Titel *
           </label>
@@ -64,10 +64,10 @@ export function MilestoneForm({ projectId, nextSortOrder }: MilestoneFormProps) 
             required
             minLength={2}
             placeholder="bijv. Wireframes & UX Concept"
-            className="w-full px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
           />
           {state.fieldErrors?.title && (
-            <p className="mt-1 text-[11px] text-red-400">
+            <p className="mt-1 text-[11px] text-red-600">
               {state.fieldErrors.title[0]}
             </p>
           )}
@@ -76,7 +76,7 @@ export function MilestoneForm({ projectId, nextSortOrder }: MilestoneFormProps) 
         <div>
           <label
             htmlFor="milestone-sort"
-            className="block text-xs font-medium text-slate-300 mb-1"
+            className="block text-xs font-medium text-slate-700 mb-1"
           >
             Volgorde
           </label>
@@ -86,7 +86,7 @@ export function MilestoneForm({ projectId, nextSortOrder }: MilestoneFormProps) 
             type="number"
             min={0}
             defaultValue={nextSortOrder}
-            className="w-full px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
           />
         </div>
       </div>
@@ -94,7 +94,7 @@ export function MilestoneForm({ projectId, nextSortOrder }: MilestoneFormProps) 
       <div>
         <label
           htmlFor="milestone-description"
-          className="block text-xs font-medium text-slate-300 mb-1"
+          className="block text-xs font-medium text-slate-700 mb-1"
         >
           Omschrijving
         </label>
@@ -103,14 +103,14 @@ export function MilestoneForm({ projectId, nextSortOrder }: MilestoneFormProps) 
           name="description"
           rows={2}
           placeholder="Details over de oplevering of scope..."
-          className="w-full px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
         />
       </div>
 
       <div>
         <label
           htmlFor="milestone-due-date"
-          className="block text-xs font-medium text-slate-300 mb-1"
+          className="block text-xs font-medium text-slate-700 mb-1"
         >
           Vervaldatum (optioneel)
         </label>
@@ -118,7 +118,7 @@ export function MilestoneForm({ projectId, nextSortOrder }: MilestoneFormProps) 
           id="milestone-due-date"
           name="due_date"
           type="date"
-          className="w-full sm:w-56 px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full sm:w-56 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
         />
       </div>
 

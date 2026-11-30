@@ -101,14 +101,16 @@ export function RealtimeProjectSync({ projectId }: RealtimeProjectSyncProps) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[11px] font-medium border ${
         isConnected
-          ? 'bg-emerald-950/50 text-emerald-300 border-emerald-800/60'
-          : 'bg-slate-900 text-slate-400 border-slate-800'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : 'bg-slate-100 text-slate-500 border-slate-200'
       }`}
       title="Wijzigingen in berichten, milestones en bestanden worden automatisch live bijgewerkt"
     >
-      <Radio className={`w-3 h-3 ${isConnected ? 'animate-pulse text-emerald-400' : ''}`} />
+      <Radio
+        className={`w-3 h-3 ${isConnected ? 'animate-pulse text-emerald-600' : ''}`}
+      />
       <span>{isConnected ? 'Live gesynchroniseerd' : 'Verbinden...'}</span>
     </span>
   );

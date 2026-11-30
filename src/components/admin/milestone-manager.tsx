@@ -79,11 +79,11 @@ export function MilestoneManager({ projectId, milestones }: MilestoneManagerProp
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-white flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-purple-400" />
+          <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-blue-700" />
             <span>Milestones Beheer</span>
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Voeg milestones toe, pas de volgorde aan of vink opgeleverde stappen af.
           </p>
         </div>
@@ -91,18 +91,18 @@ export function MilestoneManager({ projectId, milestones }: MilestoneManagerProp
       </div>
 
       {error && (
-        <div className="p-3 rounded-xl bg-red-950/60 border border-red-800/60 text-red-300 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {milestones.length === 0 ? (
-        <div className="p-6 text-center rounded-xl bg-slate-950/40 border border-dashed border-slate-800 text-xs text-slate-400">
+        <div className="p-6 text-center rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">
           Nog geen milestones aangemaakt voor dit project. Klik op &ldquo;Milestone Toevoegen&rdquo; om te starten.
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {milestones.map((m, idx) => {
             const isCompleted = m.completed_at !== null;
             const isItemLoading = isPending && activeId === m.id;
@@ -112,8 +112,8 @@ export function MilestoneManager({ projectId, milestones }: MilestoneManagerProp
                 key={m.id}
                 className={`p-4 rounded-xl border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   isCompleted
-                    ? 'bg-emerald-950/15 border-emerald-900/40'
-                    : 'bg-slate-950/60 border-slate-800'
+                    ? 'bg-emerald-50/40 border-emerald-200'
+                    : 'bg-slate-50/60 border-slate-200'
                 }`}
               >
                 <div className="flex items-start gap-3 min-w-0">
@@ -128,12 +128,12 @@ export function MilestoneManager({ projectId, milestones }: MilestoneManagerProp
                     }
                     className={`mt-0.5 shrink-0 rounded-full transition-colors cursor-pointer disabled:opacity-50 ${
                       isCompleted
-                        ? 'text-emerald-400 hover:text-emerald-300'
-                        : 'text-slate-500 hover:text-blue-400'
+                        ? 'text-emerald-600 hover:text-emerald-700'
+                        : 'text-slate-400 hover:text-blue-700'
                     }`}
                   >
                     {isItemLoading ? (
-                      <Loader2 className="w-5 h-5 animate-spin text-blue-400" />
+                      <Loader2 className="w-5 h-5 animate-spin text-blue-700" />
                     ) : isCompleted ? (
                       <CheckCircle2 className="w-5 h-5" />
                     ) : (
@@ -143,21 +143,23 @@ export function MilestoneManager({ projectId, milestones }: MilestoneManagerProp
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-mono text-slate-500">
+                      <span className="text-[11px] font-mono text-slate-400 tabular-nums">
                         #{idx + 1}
                       </span>
                       <span
                         className={`font-semibold text-sm ${
-                          isCompleted ? 'text-emerald-100 line-through decoration-emerald-500/50' : 'text-white'
+                          isCompleted
+                            ? 'text-slate-500 line-through'
+                            : 'text-slate-900'
                         }`}
                       >
                         {m.title}
                       </span>
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full font-medium border ${
+                        className={`text-[10px] px-2 py-0.5 rounded-lg font-medium border ${
                           isCompleted
-                            ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
-                            : 'bg-amber-950 text-amber-300 border-amber-800'
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                            : 'bg-amber-50 text-amber-800 border-amber-200'
                         }`}
                       >
                         {isCompleted ? 'Voltooid' : 'Openstaand'}
@@ -165,16 +167,16 @@ export function MilestoneManager({ projectId, milestones }: MilestoneManagerProp
                     </div>
 
                     {m.description && (
-                      <p className="text-xs text-slate-400 mt-1">{m.description}</p>
+                      <p className="text-xs text-slate-600 mt-1">{m.description}</p>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mt-2">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mt-2 tabular-nums">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         Vervaldatum: {formatDate(m.due_date)}
                       </span>
                       {isCompleted && m.completed_at && (
-                        <span className="text-emerald-400/80">
+                        <span className="text-emerald-700 font-medium">
                           Afgerond: {formatDateTime(m.completed_at)}
                         </span>
                       )}
@@ -182,14 +184,13 @@ export function MilestoneManager({ projectId, milestones }: MilestoneManagerProp
                   </div>
                 </div>
 
-                {/* Acties: voltooien, herordenen, verwijderen */}
                 <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
                   <button
                     type="button"
                     disabled={isPending || idx === 0}
                     onClick={() => handleReorder(m.id, 'up')}
                     title="Omhoog verplaatsen"
-                    className="p-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-white hover:border-slate-700 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                    className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
                   </button>
@@ -198,7 +199,7 @@ export function MilestoneManager({ projectId, milestones }: MilestoneManagerProp
                     disabled={isPending || idx === milestones.length - 1}
                     onClick={() => handleReorder(m.id, 'down')}
                     title="Omlaag verplaatsen"
-                    className="p-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-white hover:border-slate-700 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                    className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
@@ -207,7 +208,7 @@ export function MilestoneManager({ projectId, milestones }: MilestoneManagerProp
                     disabled={isPending}
                     onClick={() => handleDelete(m.id)}
                     title="Milestone verwijderen"
-                    className="p-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-red-400 hover:border-red-900/60 disabled:opacity-30 cursor-pointer transition-colors"
+                    className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-red-700 hover:bg-red-50 disabled:opacity-30 cursor-pointer transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

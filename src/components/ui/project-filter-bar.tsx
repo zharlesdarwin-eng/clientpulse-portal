@@ -55,7 +55,7 @@ export function ProjectFilterBar({
   return (
     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
       <div className="relative flex-1">
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
           <Search className="w-4 h-4" />
         </div>
         <input
@@ -66,13 +66,13 @@ export function ProjectFilterBar({
             applyFilters(e.target.value, status);
           }}
           placeholder={placeholder}
-          className="w-full pl-9 pr-3.5 py-2 bg-slate-900/90 border border-slate-800 rounded-xl text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full pl-9 pr-3.5 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
         />
       </div>
 
       <div className="flex items-center gap-2">
         <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
             <Filter className="w-3.5 h-3.5" />
           </div>
           <select
@@ -82,7 +82,7 @@ export function ProjectFilterBar({
               applyFilters(query, e.target.value);
             }}
             aria-label="Filter op status"
-            className="pl-8 pr-8 py-2 bg-slate-900/90 border border-slate-800 rounded-xl text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            className="pl-8 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700 cursor-pointer"
           >
             <option value="all">Alle statussen</option>
             {Object.entries(PROJECT_STATUS_LABELS).map(([val, label]) => (
@@ -97,7 +97,7 @@ export function ProjectFilterBar({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-800 bg-slate-900/90 text-xs text-slate-300 hover:text-white hover:border-slate-700 cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-50 cursor-pointer transition-colors"
           >
             <X className="w-3.5 h-3.5" />
             <span>Reset</span>

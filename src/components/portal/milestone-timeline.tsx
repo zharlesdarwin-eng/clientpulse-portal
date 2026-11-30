@@ -9,14 +9,14 @@ interface MilestoneTimelineProps {
 export function MilestoneTimeline({ milestones }: MilestoneTimelineProps) {
   if (milestones.length === 0) {
     return (
-      <div className="text-center py-8 px-4 rounded-xl bg-slate-950/40 border border-dashed border-slate-800 text-xs text-slate-400">
+      <div className="text-center py-8 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">
         Er zijn nog geen milestones ingepland voor dit project.
       </div>
     );
   }
 
   return (
-    <div className="relative pl-7 space-y-5 before:absolute before:left-3 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-800">
+    <div className="relative pl-7 space-y-4 before:absolute before:left-3 before:top-3 before:bottom-3 before:w-px before:bg-slate-200">
       {milestones.map((milestone, index) => {
         const isCompleted = milestone.completed_at !== null;
         return (
@@ -24,8 +24,8 @@ export function MilestoneTimeline({ milestones }: MilestoneTimelineProps) {
             <div
               className={`absolute -left-7 top-1 w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
                 isCompleted
-                  ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/60 shadow-sm shadow-emerald-500/20'
-                  : 'bg-slate-900 text-slate-500 border border-slate-700'
+                  ? 'bg-emerald-50 text-emerald-600 border border-emerald-200'
+                  : 'bg-white text-slate-400 border border-slate-200'
               }`}
             >
               {isCompleted ? (
@@ -38,49 +38,47 @@ export function MilestoneTimeline({ milestones }: MilestoneTimelineProps) {
             <div
               className={`rounded-xl p-4 border transition-colors ${
                 isCompleted
-                  ? 'bg-emerald-950/10 border-emerald-900/40'
-                  : 'bg-slate-950/60 border-slate-800/80'
+                  ? 'bg-emerald-50/40 border-emerald-200/80'
+                  : 'bg-slate-50/60 border-slate-200'
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono text-slate-500">
+                  <span className="text-[11px] font-mono text-slate-400 tabular-nums">
                     #{index + 1}
                   </span>
                   <h4
                     className={`text-sm font-semibold ${
-                      isCompleted ? 'text-emerald-100' : 'text-white'
+                      isCompleted ? 'text-slate-900' : 'text-slate-900'
                     }`}
                   >
                     {milestone.title}
                   </h4>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span
-                    className={`text-[11px] px-2 py-0.5 rounded-full font-medium border ${
-                      isCompleted
-                        ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
-                        : 'bg-slate-900 text-slate-400 border-slate-700'
-                    }`}
-                  >
-                    {isCompleted ? 'Voltooid' : 'Openstaand'}
-                  </span>
-                </div>
+                <span
+                  className={`text-[11px] px-2 py-0.5 rounded-lg font-medium border self-start sm:self-auto ${
+                    isCompleted
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                      : 'bg-white text-slate-600 border-slate-200'
+                  }`}
+                >
+                  {isCompleted ? 'Voltooid' : 'Openstaand'}
+                </span>
               </div>
 
               {milestone.description && (
-                <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                   {milestone.description}
                 </p>
               )}
 
-              <div className="mt-3 pt-2.5 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <div className="mt-3 pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-slate-500" />
+                  <Clock className="w-3.5 h-3.5 text-slate-400" />
                   Deadline: {formatDate(milestone.due_date)}
                 </span>
                 {isCompleted && milestone.completed_at && (
-                  <span className="text-emerald-400/90">
+                  <span className="text-emerald-700 font-medium">
                     Afgerond op {formatDateTime(milestone.completed_at)}
                   </span>
                 )}

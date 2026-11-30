@@ -24,7 +24,14 @@ import {
   MessageSquare,
   Activity,
 } from 'lucide-react';
-import type { Project, Milestone, ProjectFile, Profile, Invoice, ActivityLog } from '@/types/database';
+import type {
+  Project,
+  Milestone,
+  ProjectFile,
+  Profile,
+  Invoice,
+  ActivityLog,
+} from '@/types/database';
 
 export default async function AdminProjectDetailPage({
   params,
@@ -69,36 +76,41 @@ export default async function AdminProjectDetailPage({
   type ProjectWithClient = Project & { profiles: Profile | null };
   const project = projectData as unknown as ProjectWithClient;
 
-  const [{ data: milestonesData }, { data: updatesData }, { data: filesData }, { data: invoicesData }, { data: activityData }] =
-    await Promise.all([
-      supabase
-        .from('milestones')
-        .select('*')
-        .eq('project_id', id)
-        .order('sort_order', { ascending: true })
-        .order('created_at', { ascending: true }),
-      supabase
-        .from('project_updates')
-        .select('*, profiles(id, full_name, company_name, role)')
-        .eq('project_id', id)
-        .order('created_at', { ascending: false }),
-      supabase
-        .from('project_files')
-        .select('*')
-        .eq('project_id', id)
-        .order('created_at', { ascending: false }),
-      supabase
-        .from('invoices')
-        .select('*')
-        .eq('project_id', id)
-        .order('created_at', { ascending: false }),
-      supabase
-        .from('activity_logs')
-        .select('*')
-        .eq('project_id', id)
-        .order('created_at', { ascending: false })
-        .limit(20),
-    ]);
+  const [
+    { data: milestonesData },
+    { data: updatesData },
+    { data: filesData },
+    { data: invoicesData },
+    { data: activityData },
+  ] = await Promise.all([
+    supabase
+      .from('milestones')
+      .select('*')
+      .eq('project_id', id)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: true }),
+    supabase
+      .from('project_updates')
+      .select('*, profiles(id, full_name, company_name, role)')
+      .eq('project_id', id)
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('project_files')
+      .select('*')
+      .eq('project_id', id)
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('invoices')
+      .select('*')
+      .eq('project_id', id)
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('activity_logs')
+      .select('*')
+      .eq('project_id', id)
+      .order('created_at', { ascending: false })
+      .limit(20),
+  ]);
 
   const milestones = (milestonesData ?? []) as Milestone[];
   const updates = (updatesData ?? []) as unknown as ProjectUpdateWithAuthor[];
@@ -112,52 +124,54 @@ export default async function AdminProjectDetailPage({
     <div className="space-y-6 max-w-7xl mx-auto">
       <Link
         href="/admin"
-        className="inline-flex items-center gap-2 text-xs font-medium text-slate-400 hover:text-white transition-colors"
+        className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         <span>Terug naar Beheerdersoverzicht</span>
       </Link>
 
       {/* Admin Project Header */}
-      <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
+      <div className="p-6 rounded-xl bg-white border border-slate-200 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5 mb-2">
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${badge.bg} ${badge.text} border ${badge.border}`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-medium ${badge.bg} ${badge.text} border ${badge.border}`}
               >
                 <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
                 {PROJECT_STATUS_LABELS[project.status]}
               </span>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-600">
                 Opdrachtgever:{' '}
-                <strong className="text-slate-200">
+                <strong className="text-slate-900">
                   {project.profiles?.company_name || project.profiles?.full_name}
                 </strong>{' '}
                 ({project.profiles?.email})
               </span>
               <RealtimeProjectSync projectId={project.id} />
             </div>
-            <h1 className="text-2xl font-bold text-white">{project.title}</h1>
-            <p className="mt-2 text-sm text-slate-400 max-w-3xl leading-relaxed whitespace-pre-line">
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+              {project.title}
+            </h1>
+            <p className="mt-2 text-sm text-slate-600 max-w-3xl leading-relaxed whitespace-pre-line">
               {project.description}
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-4 shrink-0">
             <div className="lg:text-right">
-              <div className="text-xs text-slate-400">Budget (Excl. BTW)</div>
-              <div className="text-xl font-bold text-white">
+              <div className="text-xs text-slate-500">Budget (Excl. BTW)</div>
+              <div className="text-xl font-semibold text-slate-900 tabular-nums">
                 {formatCurrency(Number(project.budget_eur))}
               </div>
-              <div className="mt-1 flex items-center lg:justify-end gap-1 text-xs text-slate-400">
-                <Calendar className="w-3.5 h-3.5 text-slate-500" />
+              <div className="mt-1 flex items-center lg:justify-end gap-1 text-xs text-slate-500 tabular-nums">
+                <Calendar className="w-3.5 h-3.5 text-slate-400" />
                 <span>Deadline: {formatDate(project.deadline)}</span>
               </div>
             </div>
 
             <div className="pt-2 lg:pt-0">
-              <div className="text-[11px] font-medium text-slate-400 mb-1 lg:text-right">
+              <div className="text-[11px] font-medium text-slate-500 mb-1 lg:text-right">
                 Projectstatus Wijzigen
               </div>
               <StatusSelector
@@ -172,25 +186,25 @@ export default async function AdminProjectDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Milestones beheren & Updates */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <div className="p-6 rounded-xl bg-white border border-slate-200">
             <MilestoneManager projectId={project.id} milestones={milestones} />
           </div>
 
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
-            <h2 className="text-base font-semibold text-white flex items-center gap-2 mb-5">
-              <MessageSquare className="w-5 h-5 text-blue-400" />
+          <div className="p-6 rounded-xl bg-white border border-slate-200">
+            <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2 mb-5">
+              <MessageSquare className="w-5 h-5 text-blue-700" />
               <span>Updates &amp; Berichten aan Klant</span>
             </h2>
             <UpdateThread projectId={project.id} updates={updates} />
           </div>
         </div>
 
-        {/* Bestanden & Facturen */}
+        {/* Bestanden, Facturen & Activity */}
         <div className="space-y-6">
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
-            <h2 className="text-base font-semibold text-white flex items-center gap-2 mb-4">
-              <FileText className="w-5 h-5 text-emerald-400" />
-              <span>Project Bestanden</span>
+          <div className="p-6 rounded-xl bg-white border border-slate-200">
+            <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2 mb-4">
+              <FileText className="w-5 h-5 text-emerald-600" />
+              <span>Documenten / Deliverables</span>
             </h2>
             <FileVault
               projectId={project.id}
@@ -200,13 +214,13 @@ export default async function AdminProjectDetailPage({
             />
           </div>
 
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <div className="p-6 rounded-xl bg-white border border-slate-200">
             <InvoiceManager projectId={project.id} invoices={invoices} />
           </div>
 
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
-            <h2 className="text-base font-semibold text-white flex items-center gap-2 mb-4">
-              <Activity className="w-5 h-5 text-indigo-400" />
+          <div className="p-6 rounded-xl bg-white border border-slate-200">
+            <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2 mb-4">
+              <Activity className="w-5 h-5 text-indigo-600" />
               <span>Activity &amp; Audit Log</span>
             </h2>
             <ActivityFeed logs={activityLogs} />

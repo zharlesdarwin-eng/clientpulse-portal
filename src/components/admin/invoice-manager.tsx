@@ -52,8 +52,8 @@ export function InvoiceManager({ projectId, invoices }: InvoiceManagerProps) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-white flex items-center gap-2">
-          <Receipt className="w-5 h-5 text-emerald-400" />
+        <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+          <Receipt className="w-5 h-5 text-emerald-600" />
           <span>Facturatie &amp; Termijnen</span>
         </h2>
         {!isOpen && (
@@ -68,18 +68,18 @@ export function InvoiceManager({ projectId, invoices }: InvoiceManagerProps) {
         <form
           ref={formRef}
           action={formAction}
-          className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3"
+          className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3"
         >
           {state.error && (
-            <div className="p-2.5 rounded-lg bg-red-950/60 border border-red-800/60 text-red-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+            <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
               <span>{state.error}</span>
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1">
                 Factuurnummer *
               </label>
               <input
@@ -87,11 +87,11 @@ export function InvoiceManager({ projectId, invoices }: InvoiceManagerProps) {
                 type="text"
                 required
                 defaultValue={suggestedNumber}
-                className="w-full px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1">
                 Bedrag (EUR) *
               </label>
               <input
@@ -101,13 +101,13 @@ export function InvoiceManager({ projectId, invoices }: InvoiceManagerProps) {
                 min="1"
                 required
                 placeholder="2500.00"
-                className="w-full px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1">
               Omschrijving *
             </label>
             <input
@@ -116,18 +116,18 @@ export function InvoiceManager({ projectId, invoices }: InvoiceManagerProps) {
               required
               minLength={5}
               placeholder="bijv. Aanbetaling 50% — Development & Design"
-              className="w-full px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1">
               Vervaldatum
             </label>
             <input
               name="due_date"
               type="date"
-              className="w-full sm:w-52 px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full sm:w-52 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700"
             />
           </div>
 
@@ -149,7 +149,7 @@ export function InvoiceManager({ projectId, invoices }: InvoiceManagerProps) {
       )}
 
       {invoices.length === 0 ? (
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-500">
           Nog geen facturen aangemaakt voor dit project.
         </p>
       ) : (
@@ -157,21 +157,21 @@ export function InvoiceManager({ projectId, invoices }: InvoiceManagerProps) {
           {invoices.map((inv) => (
             <div
               key={inv.id}
-              className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-semibold text-white">
+                <div className="flex items-center gap-2 tabular-nums">
+                  <span className="font-mono text-xs font-semibold text-slate-900">
                     {inv.invoice_number}
                   </span>
-                  <span className="text-xs font-bold text-slate-200">
+                  <span className="text-xs font-semibold text-slate-700">
                     {formatCurrency(Number(inv.amount_eur))}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 truncate mt-0.5">
+                <p className="text-xs text-slate-600 truncate mt-0.5">
                   {inv.description}
                 </p>
-                <p className="text-[10px] text-slate-500 mt-0.5">
+                <p className="text-[10px] text-slate-500 mt-0.5 tabular-nums">
                   Vervaldatum: {formatDate(inv.due_date)}
                 </p>
               </div>
@@ -184,7 +184,7 @@ export function InvoiceManager({ projectId, invoices }: InvoiceManagerProps) {
                     handleStatusChange(inv.id, e.target.value as InvoiceStatus)
                   }
                   aria-label="Factuurstatus wijzigen"
-                  className="px-2.5 py-1 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                  className="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700 cursor-pointer"
                 >
                   {Object.entries(INVOICE_STATUS_LABELS).map(([val, label]) => (
                     <option key={val} value={val}>
@@ -193,7 +193,7 @@ export function InvoiceManager({ projectId, invoices }: InvoiceManagerProps) {
                   ))}
                 </select>
                 {isUpdating && updatingId === inv.id && (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-700" />
                 )}
               </div>
             </div>
