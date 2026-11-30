@@ -69,6 +69,18 @@ export function RealtimeProjectSync({ projectId }: RealtimeProjectSyncProps) {
       .on(
         'postgres_changes',
         {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'activity_logs',
+          filter: `project_id=eq.${projectId}`,
+        },
+        () => {
+          router.refresh();
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
           event: 'UPDATE',
           schema: 'public',
           table: 'projects',

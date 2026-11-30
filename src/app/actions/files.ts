@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { createClient, getCurrentUserProfile } from '@/lib/supabase/server';
+import { logProjectActivity } from '@/lib/activity';
 import {
   sanitizeFileName,
   validateFileMetadata,
@@ -127,6 +128,14 @@ export async function uploadProjectFileAction(
       error: 'Kon bestandsmetadata niet opslaan in de database.',
     };
   }
+
+  await logProjectActivity({
+    projectId,
+    actorId: access.user.id,
+    actionType: 'file_uploaded',
+    summary: `Bestand '${file.name}' geüpload door ${access.profile.full_name}.`,
+    metadata: { file_name: file.name, file_size_bytes: file.size },
+  });
 
   revalidatePath(`/portal/projects/${projectId}`);
   revalidatePath(`/admin/projects/${projectId}`);
@@ -285,6 +294,14 @@ export async function deleteProjectFileAction(
       error: 'Bestand verwijderd uit opslag, maar metadata kon niet worden verwijderd.',
     };
   }
+
+  await logProjectActivity({
+    projectId,
+    actorId: access.user.id,
+    actionType: 'file_deleted',
+    summary: `Bestand '${fileRow.file_name}' verwijderd door ${access.profile.full_name}.`,
+    metadata: { file_name: fileRow.file_name },
+  });
 
   revalidatePath(`/portal/projects/${projectId}`);
   revalidatePath(`/admin/projects/${projectId}`);

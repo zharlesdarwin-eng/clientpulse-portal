@@ -16,13 +16,15 @@ import {
 import { FileVault } from '@/components/portal/FileVault';
 import { RealtimeProjectSync } from '@/components/portal/realtime-project-sync';
 import { InvoiceManager } from '@/components/admin/invoice-manager';
+import { ActivityFeed } from '@/components/portal/activity-feed';
 import {
   ArrowLeft,
   Calendar,
   FileText,
   MessageSquare,
+  Activity,
 } from 'lucide-react';
-import type { Project, Milestone, ProjectFile, Profile, Invoice } from '@/types/database';
+import type { Project, Milestone, ProjectFile, Profile, Invoice, ActivityLog } from '@/types/database';
 
 export default async function AdminProjectDetailPage({
   params,
@@ -67,7 +69,7 @@ export default async function AdminProjectDetailPage({
   type ProjectWithClient = Project & { profiles: Profile | null };
   const project = projectData as unknown as ProjectWithClient;
 
-  const [{ data: milestonesData }, { data: updatesData }, { data: filesData }, { data: invoicesData }] =
+  const [{ data: milestonesData }, { data: updatesData }, { data: filesData }, { data: invoicesData }, { data: activityData }] =
     await Promise.all([
       supabase
         .from('milestones')
@@ -90,12 +92,19 @@ export default async function AdminProjectDetailPage({
         .select('*')
         .eq('project_id', id)
         .order('created_at', { ascending: false }),
+      supabase
+        .from('activity_logs')
+        .select('*')
+        .eq('project_id', id)
+        .order('created_at', { ascending: false })
+        .limit(20),
     ]);
 
   const milestones = (milestonesData ?? []) as Milestone[];
   const updates = (updatesData ?? []) as unknown as ProjectUpdateWithAuthor[];
   const files = (filesData ?? []) as ProjectFile[];
   const invoices = (invoicesData ?? []) as Invoice[];
+  const activityLogs = (activityData ?? []) as ActivityLog[];
 
   const badge = PROJECT_STATUS_BADGES[project.status];
 
@@ -193,6 +202,14 @@ export default async function AdminProjectDetailPage({
 
           <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
             <InvoiceManager projectId={project.id} invoices={invoices} />
+          </div>
+
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <h2 className="text-base font-semibold text-white flex items-center gap-2 mb-4">
+              <Activity className="w-5 h-5 text-indigo-400" />
+              <span>Activity &amp; Audit Log</span>
+            </h2>
+            <ActivityFeed logs={activityLogs} />
           </div>
         </div>
       </div>

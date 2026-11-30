@@ -7,6 +7,10 @@ import {
   type NotificationFeedItem,
 } from '@/components/ui/notification-bell';
 import {
+  CommandPalette,
+  type CommandProjectItem,
+} from '@/components/ui/command-palette';
+import {
   FolderKanban,
   PlusCircle,
   Users,
@@ -32,20 +36,30 @@ export default async function DashboardLayout({
   const isAdmin = profile.role === 'admin';
   const supabase = await createClient();
 
-  const { data: recentUpdates } = await supabase
-    .from('project_updates')
-    .select(
-      `
-      id,
-      project_id,
-      body,
-      created_at,
-      projects ( id, title ),
-      profiles ( full_name, company_name )
-    `
-    )
-    .order('created_at', { ascending: false })
-    .limit(6);
+  const [{ data: recentUpdates }, { data: paletteProjectsData }] =
+    await Promise.all([
+      supabase
+        .from('project_updates')
+        .select(
+          `
+          id,
+          project_id,
+          body,
+          created_at,
+          projects ( id, title ),
+          profiles ( full_name, company_name )
+        `
+        )
+        .order('created_at', { ascending: false })
+        .limit(6),
+      supabase
+        .from('projects')
+        .select('id, title, status')
+        .order('updated_at', { ascending: false })
+        .limit(30),
+    ]);
+
+  const paletteProjects = (paletteProjectsData ?? []) as CommandProjectItem[];
 
   type RawFeedRow = {
     id: string;
@@ -218,6 +232,7 @@ export default async function DashboardLayout({
             </span>
           </div>
           <div className="flex items-center gap-3">
+            <CommandPalette isAdmin={isAdmin} projects={paletteProjects} />
             <NotificationBell items={feedItems} isAdmin={isAdmin} />
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />

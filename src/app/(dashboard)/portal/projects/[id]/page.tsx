@@ -16,6 +16,7 @@ import { FileVault } from '@/components/portal/FileVault';
 import { RealtimeProjectSync } from '@/components/portal/realtime-project-sync';
 import { ClientSignOffCard } from '@/components/portal/client-signoff-card';
 import { InvoiceList } from '@/components/portal/invoice-list';
+import { ActivityFeed } from '@/components/portal/activity-feed';
 import {
   ArrowLeft,
   Calendar,
@@ -23,8 +24,9 @@ import {
   CheckCircle2,
   MessageSquare,
   Receipt,
+  Activity,
 } from 'lucide-react';
-import type { Project, Milestone, ProjectFile, Invoice } from '@/types/database';
+import type { Project, Milestone, ProjectFile, Invoice, ActivityLog } from '@/types/database';
 
 export default async function ClientProjectDetailPage({
   params,
@@ -52,7 +54,7 @@ export default async function ClientProjectDetailPage({
 
   const project = projectData as Project;
 
-  const [{ data: milestonesData }, { data: updatesData }, { data: filesData }, { data: invoicesData }] =
+  const [{ data: milestonesData }, { data: updatesData }, { data: filesData }, { data: invoicesData }, { data: activityData }] =
     await Promise.all([
       supabase
         .from('milestones')
@@ -75,12 +77,19 @@ export default async function ClientProjectDetailPage({
         .select('*')
         .eq('project_id', id)
         .order('created_at', { ascending: false }),
+      supabase
+        .from('activity_logs')
+        .select('*')
+        .eq('project_id', id)
+        .order('created_at', { ascending: false })
+        .limit(20),
     ]);
 
   const milestones = (milestonesData ?? []) as Milestone[];
   const updates = (updatesData ?? []) as unknown as ProjectUpdateWithAuthor[];
   const files = (filesData ?? []) as ProjectFile[];
   const invoices = (invoicesData ?? []) as Invoice[];
+  const activityLogs = (activityData ?? []) as ActivityLog[];
 
   const badge = PROJECT_STATUS_BADGES[project.status];
   const completedCount = milestones.filter((m) => m.completed_at !== null).length;
@@ -200,6 +209,14 @@ export default async function ClientProjectDetailPage({
               <span>Facturen &amp; Termijnen</span>
             </h2>
             <InvoiceList invoices={invoices} showPayButton={true} />
+          </div>
+
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <h2 className="text-base font-semibold text-white flex items-center gap-2 mb-4">
+              <Activity className="w-5 h-5 text-indigo-400" />
+              <span>Activity &amp; Audit Log</span>
+            </h2>
+            <ActivityFeed logs={activityLogs} />
           </div>
         </div>
       </div>

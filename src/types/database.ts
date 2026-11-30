@@ -89,6 +89,16 @@ export type Invoice = {
   created_at: string;
 };
 
+export type ActivityLog = {
+  id: string;
+  project_id: string;
+  actor_id: string | null;
+  action_type: string;
+  summary: string;
+  metadata: Json;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -297,6 +307,36 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "invoices_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          }
+        ];
+      };
+      activity_logs: {
+        Row: ActivityLog;
+        Insert: {
+          id?: string;
+          project_id: string;
+          actor_id?: string | null;
+          action_type: string;
+          summary: string;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          project_id?: string;
+          actor_id?: string | null;
+          action_type?: string;
+          summary?: string;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activity_logs_project_id_fkey";
             columns: ["project_id"];
             isOneToOne: false;
             referencedRelation: "projects";

@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { createClient, getCurrentUserProfile } from '@/lib/supabase/server';
+import { logProjectActivity } from '@/lib/activity';
 import {
   triggerNotificationEvent,
   getTimestampMinute,
@@ -99,6 +100,17 @@ export async function createInvoiceAction(
       invoice_number: parsed.data.invoice_number,
       amount_eur: parsed.data.amount_eur,
       description: parsed.data.description,
+    },
+  });
+
+  await logProjectActivity({
+    projectId,
+    actorId: user.id,
+    actionType: 'invoice_created',
+    summary: `Factuur ${parsed.data.invoice_number} aangemaakt (${parsed.data.description}).`,
+    metadata: {
+      invoice_number: parsed.data.invoice_number,
+      amount_eur: parsed.data.amount_eur,
     },
   });
 
@@ -211,6 +223,17 @@ export async function payInvoiceDemoAction(
       invoice_number: invoice.invoice_number,
       amount_eur: invoice.amount_eur,
       paid_by: profile.full_name,
+    },
+  });
+
+  await logProjectActivity({
+    projectId,
+    actorId: user.id,
+    actionType: 'invoice_paid',
+    summary: `Factuur ${invoice.invoice_number} voldaan door ${profile.full_name}.`,
+    metadata: {
+      invoice_number: invoice.invoice_number,
+      amount_eur: invoice.amount_eur,
     },
   });
 
