@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env*.local
+!.env.example
+tests
+playwright-report
+test-results
+.vercel
+README.md
+DESIGN_SPEC.md

@@ -2,8 +2,21 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import type { Profile, UserRole } from '@/types/database';
 
+function getSafeOrigin(request: Request): string {
+  const url = new URL(request.url);
+  const forwardedHost = request.headers.get('x-forwarded-host');
+  const forwardedProto = request.headers.get('x-forwarded-proto') || 'https';
+
+  if (forwardedHost) {
+    return `${forwardedProto}://${forwardedHost}`;
+  }
+
+  return url.origin;
+}
+
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = getSafeOrigin(request);
   const code = searchParams.get('code');
   const next = searchParams.get('next');
 
@@ -27,18 +40,18 @@ export async function GET(request: Request) {
         const role: UserRole = profile?.role ?? 'client';
 
         if (next && next.startsWith('/') && !next.startsWith('//')) {
-          // Als de gebruiker client is, mag hij niet naar /admin
           if (role === 'client' && next.startsWith('/admin')) {
             return NextResponse.redirect(`${origin}/portal`);
           }
           return NextResponse.redirect(`${origin}${next}`);
         }
 
-        return NextResponse.redirect(`${origin}${role === 'admin' ? '/admin' : '/portal'}`);
+        return NextResponse.redirect(
+          `${origin}${role === 'admin' ? '/admin' : '/portal'}`
+        );
       }
     }
   }
 
-  // Terugsturen naar login met een duidelijke foutmelding bij mislukte token-uitwisseling
   return NextResponse.redirect(`${origin}/login?error=auth_callback_failed`);
 }
